@@ -1,109 +1,779 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="hi">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#180a35">
-<title>Candy Blast 100 - Smooth 3D</title>
+<title>Candy Blast 100 - 3D Edition</title>
+
 <style>
-:root{--cream:#fff5ff;--gold:#ffe36c}
+:root{
+--hue:0deg;
+--cream:#fff5ff;
+--gold:#ffe36c;
+}
 *{box-sizing:border-box}
-html,body{margin:0;min-height:100%;font-family:system-ui,Arial,sans-serif;color:var(--cream)}
-body{background:radial-gradient(ellipse at 50% 0,#7d3ca8 0,#39175f 43%,#120822 100%);padding:12px 9px 24px;display:flex;justify-content:center}
+body{
+margin:0;min-height:100vh;
+font-family:Arial,sans-serif;color:white;
+background:radial-gradient(ellipse at top,#813ca8,#39175f 50%,#120822);
+padding:12px 8px 25px;
+display:flex;justify-content:center;
+}
 .app{width:min(100%,560px)}
-header{text-align:center;margin:5px 0 13px}
-h1{font-size:clamp(30px,8vw,44px);line-height:1.1;margin:0;font-weight:1000;letter-spacing:1px;text-shadow:0 3px #9c287d,0 6px #54196d,0 10px 20px #0009}
+header{text-align:center;margin:8px 0 14px}
+h1{
+font-size:clamp(30px,8vw,44px);
+margin:0;font-weight:1000;
+text-shadow:0 4px #a02080,0 8px 15px #0009;
+}
 h1 span{color:#ffe16b}
 .sub{font-size:13px;color:#f3ddff;margin-top:5px}
-.panel{padding:11px;background:linear-gradient(145deg,#69399c,#35155e 65%,#241044);border:1px solid #ffffff50;border-radius:24px;box-shadow:0 15px 38px #050012aa,inset 0 2px 3px #ffffff30}
-.toolbar{display:flex;gap:8px;justify-content:center;margin-bottom:10px}
-.pill{border:1px solid #ffffff45;border-radius:30px;padding:7px 12px;background:linear-gradient(#56317d,#27134a);color:white;font-weight:800;font-size:12px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:10px}
-.stat{background:linear-gradient(160deg,#2b1648,#170b2d);border:1px solid #ffffff25;border-radius:14px;text-align:center;padding:8px 2px;box-shadow:inset 0 2px 5px #0008,0 3px #170a30}
-.stat small{display:block;color:#ddcaff;font-size:10px;letter-spacing:.7px}.stat strong{font-size:20px}
-.track{height:9px;background:#170a30;border-radius:20px;overflow:hidden;margin:0 2px 11px}
-#progress{height:100%;width:0;background:linear-gradient(90deg,#54f0d0,#ffe76e,#ff65b2);transition:width .2s}
-.board{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;padding:5px;border-radius:18px;background:linear-gradient(145deg,#1b0b38,#452270);box-shadow:inset 0 4px 12px #0009,0 2px #ffffff25;touch-action:none;user-select:none;-webkit-user-select:none}
-.cell{aspect-ratio:1;min-width:0;display:grid;place-items:center;position:relative;border-radius:12px;background:linear-gradient(145deg,#ffffff25,#ffffff08 48%,#00000025);border:1px solid #ffffff25;box-shadow:inset 0 2px 4px #ffffff16,inset 0 -3px 5px #0005;transition:transform .13s ease,filter .13s ease;will-change:transform}
-.cell.selected{outline:3px solid #fff;transform:scale(.9);filter:brightness(1.25);z-index:2}
-.cell.hint{animation:hintPulse .55s ease-in-out infinite alternate}
-@keyframes hintPulse{to{transform:scale(.91);filter:brightness(1.6)}}
-.gem{width:78%;height:78%;position:relative;border-radius:32% 38% 35% 38%;display:grid;place-items:center;font-size:clamp(18px,5.6vw,32px);line-height:1;transform:rotate(-5deg);border:1px solid #ffffff75;box-shadow:inset 2px 3px 5px #ffffffa8,inset -4px -6px 7px #0005,0 4px 2px #09001899,0 7px 8px #0005;transition:transform .15s ease;overflow:hidden}
-.gem:before{content:"";position:absolute;left:13%;top:8%;width:48%;height:23%;border-radius:50%;background:linear-gradient(#ffffffd9,#ffffff12);filter:blur(1px);transform:rotate(-25deg)}
-.gem:after{content:"";position:absolute;inset:4px;border-radius:inherit;border-top:1px solid #ffffff80;pointer-events:none}
-.gem span{position:relative;z-index:1;filter:drop-shadow(0 2px 1px #0007);text-shadow:0 1px 1px #fff8}
-.g0{background:radial-gradient(circle at 30% 22%,#ffb7c9 0,#ff638b 25%,#d71958 68%,#7b0d3a 100%)}
-.g1{background:radial-gradient(circle at 30% 22%,#fff9a6 0,#ffe65a 28%,#efa900 70%,#995000 100%)}
-.g2{background:radial-gradient(circle at 30% 22%,#e9b5ff 0,#ad61e9 30%,#6b2bb0 72%,#32105c 100%)}
-.g3{background:radial-gradient(circle at 30% 22%,#ffe0a0 0,#ff9b38 30%,#e64a12 72%,#852000 100%)}
-.g4{background:radial-gradient(circle at 30% 22%,#fff 0,#ff8ed1 23%,#f02e91 60%,#86165e 100%)}
-.g5{background:radial-gradient(circle at 30% 22%,#c4f5ff 0,#62baff 28%,#2456d2 70%,#10225f 100%)}
-.cell.special .gem{background:radial-gradient(circle at 30% 20%,#fffbd1,#ffdb42 40%,#ed7d19 80%,#8b3700);border-radius:50%;box-shadow:0 0 12px #ffe36d,inset 2px 3px 7px #fff}
-.controls{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
-button{border:0;border-radius:14px;padding:11px 7px;font-weight:900;font-size:14px;color:#291144;background:linear-gradient(180deg,#fff1a4,#ffc34b);box-shadow:0 4px #b66d25,0 6px 10px #0004}
-button:active{transform:translateY(2px);box-shadow:0 2px #b66d25}
-button.alt{background:linear-gradient(180deg,#f1e4ff,#b994ff);box-shadow:0 4px #7750b4,0 6px 10px #0004}
-button:disabled{opacity:.4}
-#message{min-height:22px;text-align:center;font-size:13px;color:#ffed9b;margin:9px 0 0}
-.levels{display:flex;gap:12px;justify-content:center;align-items:center;margin-top:10px}
+.panel{
+padding:11px;
+background:linear-gradient(145deg,#69399c,#35155e,#241044);
+border:1px solid #ffffff50;
+border-radius:24px;
+box-shadow:0 15px 38px #050012aa;
+}
+.toolbar{display:flex;justify-content:center;gap:8px;margin-bottom:10px}
+.pill{
+border:1px solid #ffffff45;border-radius:30px;
+padding:8px 12px;background:#35154f;
+color:white;font-weight:bold;
+}
+.stats{
+display:grid;grid-template-columns:repeat(4,1fr);
+gap:7px;margin-bottom:10px;
+}
+.stat{
+background:#1b0d32;border:1px solid #ffffff30;
+border-radius:13px;text-align:center;padding:8px 2px;
+}
+.stat small{display:block;color:#ddcaff;font-size:10px}
+.stat strong{font-size:20px}
+.track{
+height:9px;background:#170a30;
+border-radius:20px;overflow:hidden;margin-bottom:12px;
+}
+#progress{
+height:100%;width:0;
+background:linear-gradient(90deg,#54f0d0,#ffe76e,#ff65b2);
+transition:width .2s;
+}
+#themeName{
+text-align:center;color:#ffe36c;
+font-size:13px;font-weight:bold;margin:5px 0 10px;
+}
+.board{
+display:grid;grid-template-columns:repeat(8,minmax(0,1fr));
+gap:4px;padding:5px;border-radius:18px;
+background:linear-gradient(145deg,#1b0b38,#452270);
+box-shadow:inset 0 4px 12px #0009;
+touch-action:none;user-select:none;
+}
+.cell{
+aspect-ratio:1;min-width:0;
+display:grid;place-items:center;
+position:relative;border-radius:12px;
+background:linear-gradient(145deg,#ffffff25,#ffffff08,#00000025);
+border:1px solid #ffffff25;
+transition:transform .13s,filter .13s;
+}
+.cell.selected{
+outline:3px solid white;
+transform:scale(.9);filter:brightness(1.4);
+}
+.cell.blast{
+animation:blast .4s ease forwards;
+}
+@keyframes blast{
+0%{transform:scale(1);filter:brightness(1)}
+50%{transform:scale(1.5);filter:brightness(3)}
+100%{transform:scale(0);opacity:0}
+}
+.gem{
+width:78%;height:78%;
+display:grid;place-items:center;
+position:relative;border-radius:34%;
+font-size:clamp(17px,5.6vw,32px);
+border:1px solid #ffffff80;
+box-shadow:
+inset 2px 3px 5px #ffffffa8,
+inset -4px -6px 7px #0005,
+0 5px 7px #0008;
+transform:rotate(-5deg);
+overflow:hidden;
+}
+.gem:before{
+content:"";position:absolute;
+left:13%;top:8%;width:48%;height:23%;
+border-radius:50%;background:#ffffff9c;
+filter:blur(2px);
+}
+.gem span{position:relative;z-index:1}
+.g0{background:radial-gradient(circle at 30% 20%,#ffb7c9,#ff638b,#d71958,#7b0d3a)}
+.g1{background:radial-gradient(circle at 30% 20%,#fff9a6,#ffe65a,#efa900,#995000)}
+.g2{background:radial-gradient(circle at 30% 20%,#e9b5ff,#ad61e9,#6b2bb0,#32105c)}
+.g3{background:radial-gradient(circle at 30% 20%,#ffe0a0,#ff9b38,#e64a12,#852000)}
+.g4{background:radial-gradient(circle at 30% 20%,#fff,#ff8ed1,#f02e91,#86165e)}
+.g5{background:radial-gradient(circle at 30% 20%,#c4f5ff,#62baff,#2456d2,#10225f)}
+.cell.special .gem{
+background:radial-gradient(circle at 30% 20%,#fffbd1,#ffdb42,#ed7d19);
+border-radius:50%;
+box-shadow:0 0 15px #ffe36d,inset 2px 3px 7px white;
+}
+.board,.panel,.gem{filter:hue-rotate(var(--hue))}
+#themeName,.stats,.toolbar,.controls,.levels,.bombArea{filter:none}
+.controls{
+display:grid;grid-template-columns:repeat(3,1fr);
+gap:8px;margin-top:12px;
+}
+button{
+border:0;border-radius:14px;padding:11px 7px;
+font-weight:900;font-size:14px;
+color:#291144;
+background:linear-gradient(#fff1a4,#ffc34b);
+box-shadow:0 4px #b66d25,0 6px 10px #0004;
+cursor:pointer;
+}
+button:active{transform:translateY(2px)}
+button.alt{
+background:linear-gradient(#f1e4ff,#b994ff);
+box-shadow:0 4px #7750b4;
+}
+button:disabled{opacity:.4;cursor:not-allowed}
+.bombArea{
+display:flex;justify-content:center;
+margin:13px auto 5px;
+}
+#megaBomb{
+min-width:210px;padding:14px 22px;
+font-size:20px;color:white;
+border:2px solid #ffe36c;
+border-radius:22px;
+background:linear-gradient(145deg,#ff8245,#e50035,#790044);
+box-shadow:0 5px #65002d,0 0 22px #ff395b;
+animation:bombGlow 1s infinite alternate;
+}
+@keyframes bombGlow{
+to{filter:brightness(1.4);transform:scale(1.04)}
+}
+#message{
+min-height:23px;text-align:center;
+font-size:13px;color:#ffed9b;margin:8px 0;
+}
+.levels{
+display:flex;gap:12px;
+justify-content:center;align-items:center;margin-top:12px;
+}
 .levels button{width:46px;height:40px;padding:4px;font-size:18px}
-#levelLabel{font-size:18px;font-weight:800}
-.help{text-align:center;color:#eadbff;font-size:12px;line-height:1.5;margin:12px 3px 2px}
-.overlay{position:fixed;inset:0;background:#10051fdd;display:none;place-items:center;padding:20px;z-index:5}.overlay.show{display:grid}
-.dialog{width:min(100%,360px);text-align:center;background:linear-gradient(145deg,#854bb1,#32165d);border:2px solid #ffffff55;border-radius:24px;padding:24px;box-shadow:0 20px 60px #000b}
-.dialog h2{font-size:28px;margin:0 0 8px}.dialog p{line-height:1.5}.dialog button{width:100%;margin-top:9px}
-@media(max-width:380px){body{padding:8px 5px}.panel{padding:8px}.board{gap:3px;padding:4px}.cell{border-radius:9px}.stat strong{font-size:17px}.controls{gap:6px}.controls button{font-size:12px;padding:10px 3px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#levelLabel{font-size:18px;font-weight:bold}
+.help{text-align:center;color:#eadbff;font-size:12px;line-height:1.6;margin-top:12px}
+.overlay{
+position:fixed;inset:0;background:#10051fdd;
+display:none;place-items:center;padding:20px;z-index:5;
+}
+.overlay.show{display:grid}
+.dialog{
+width:min(100%,360px);text-align:center;
+background:linear-gradient(145deg,#854bb1,#32165d);
+border:2px solid #ffffff55;border-radius:24px;
+padding:24px;box-shadow:0 20px 60px #000b;
+}
+.dialog h2{font-size:28px;margin:0 0 8px}
+.dialog button{width:100%;margin-top:9px}
+@media(max-width:380px){
+.board{gap:3px;padding:4px}
+.cell{border-radius:9px}
+.stat strong{font-size:17px}
+.controls{gap:5px}
+.controls button{font-size:12px;padding:10px 3px}
+}
+@media(prefers-reduced-motion:reduce){
+*{animation:none!important;transition:none!important}
+}
 </style>
 </head>
+
 <body>
 <main class="app">
-<header><h1>🍭 CANDY <span>BLAST</span></h1><div class="sub">100 Levels • Smooth 3D Candy Puzzle</div></header>
+
+<header>
+<h1>🍭 CANDY <span>BLAST</span></h1>
+<div class="sub">100 Levels • 3D Candy Puzzle</div>
+</header>
+
 <section class="panel">
- <div class="toolbar"><button class="pill" id="music">🎵 Music OFF</button><button class="pill" id="sound">🔊 Sound ON</button></div>
- <div class="stats">
-  <div class="stat"><small>LEVEL</small><strong id="lv">1</strong></div><div class="stat"><small>SCORE</small><strong id="sc">0</strong></div><div class="stat"><small>TARGET</small><strong id="tg">450</strong></div><div class="stat"><small>MOVES</small><strong id="mv">26</strong></div>
- </div>
- <div class="track"><div id="progress"></div></div>
- <div class="board" id="board"></div>
- <div id="message">तीन या अधिक एक जैसी कैंडी मिलाएँ।</div>
- <div class="controls"><button class="alt" id="shuffle">🔀 Shuffle</button><button class="alt" id="hint">💡 Hint</button><button id="restart">↻ Restart</button></div>
- <div class="levels"><button class="alt" id="prev">◀</button><span id="levelLabel">Level 1 / 100</span><button class="alt" id="next">▶</button></div>
- <div class="help">कैंडी को ऊपर, नीचे, दाएँ या बाएँ Swipe करें।<br>⭐ 4 कैंडी = स्ट्राइप • 🌈 5 कैंडी = रेनबो</div>
-</section></main>
-<div class="overlay" id="overlay"><div class="dialog"><div id="ico" style="font-size:54px">🏆</div><h2 id="title">Level Complete!</h2><p id="desc"></p><button id="continue">Next Level ➜</button><button class="alt" id="again">फिर से खेलें</button></div></div>
+
+<div class="toolbar">
+<button class="pill" id="music">🎵 Music OFF</button>
+<button class="pill" id="sound">🔊 Sound ON</button>
+</div>
+
+<div class="stats">
+<div class="stat"><small>LEVEL</small><strong id="lv">1</strong></div>
+<div class="stat"><small>SCORE</small><strong id="sc">0</strong></div>
+<div class="stat"><small>TARGET</small><strong id="tg">450</strong></div>
+<div class="stat"><small>MOVES</small><strong id="mv">26</strong></div>
+</div>
+
+<div class="track"><div id="progress"></div></div>
+<div id="themeName">🌈 Rainbow World</div>
+
+<div class="board" id="board"></div>
+
+<div class="bombArea">
+<button id="megaBomb">💣 MEGA BOMB × 3</button>
+</div>
+
+<div id="message">तीन या अधिक एक जैसी कैंडी मिलाएँ।</div>
+
+<div class="controls">
+<button class="alt" id="shuffle">🔀 Shuffle</button>
+<button class="alt" id="hint">💡 Hint</button>
+<button id="restart">↻ Restart</button>
+</div>
+
+<div class="levels">
+<button class="alt" id="prev">◀</button>
+<span id="levelLabel">Level 1 / 100</span>
+<button class="alt" id="next">▶</button>
+</div>
+
+<div class="help">
+कैंडी को ऊपर, नीचे, दाएँ या बाएँ Swipe करें।<br>
+⭐ 4 कैंडी = Special • 🌈 5 कैंडी = Rainbow<br>
+💣 Mega Bomb = 3×3 Blast
+</div>
+
+</section>
+</main>
+
+<div class="overlay" id="overlay">
+<div class="dialog">
+<div id="ico" style="font-size:54px">🏆</div>
+<h2 id="title">Level Complete!</h2>
+<p id="desc"></p>
+<button id="continue">Next Level ➜</button>
+<button class="alt" id="again">फिर से खेलें</button>
+</div>
+</div>
+
 <script>
-(()=>{'use strict';
-const S=8,EM=['🍓','🍋','🍇','🍊','🍬','🫐'],el=id=>document.getElementById(id),boardEl=el('board');
-let b=[],lv=1,score=0,moves=26,target=450,sel=-1,locked=false,finished=false,unlocked=1,drag=null,soundOn=true,musicOn=false,ctx=null,musicTimer=null,note=0;
-try{unlocked=Math.max(1,Math.min(100,+localStorage.getItem('cb100level')||1));}catch(e){}
-const ix=(r,c)=>r*S+c,ok=(r,c)=>r>=0&&r<S&&c>=0&&c<S,wait=t=>new Promise(r=>setTimeout(r,t)),rnd=()=>Math.random()*6|0;
-function audio(){if(!ctx){let A=window.AudioContext||window.webkitAudioContext;if(A)ctx=new A()}if(ctx?.state==='suspended')ctx.resume();return ctx}
-function beep(f,d=.12,w='sine',v=.04,delay=0){if(!soundOn)return;let a=audio();if(!a)return;let o=a.createOscillator(),g=a.createGain();o.type=w;o.frequency.value=f;g.gain.setValueAtTime(v,a.currentTime+delay);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+delay+d);o.connect(g);g.connect(a.destination);o.start(a.currentTime+delay);o.stop(a.currentTime+delay+d+.02)}
-function effect(k){if(k==='match')[523,659,784].forEach((f,i)=>beep(f,.11,'triangle',.04,i*.035));if(k==='swap')beep(420,.07);if(k==='bad')beep(170,.12,'sine',.025);if(k==='win')[523,659,784,1046].forEach((f,i)=>beep(f,.2,'triangle',.05,i*.1))}
-function startMusic(){audio();if(!ctx)return;musicOn=true;el('music').textContent='🎵 Music ON';clearInterval(musicTimer);let seq=[523,659,784,659,587,698,880,698,523,659,784,988,880,784,659,587];note=0;musicTimer=setInterval(()=>{let f=seq[note++%seq.length];beep(f,.18,'sine',.014);},260)}
-function stopMusic(){musicOn=false;clearInterval(musicTimer);musicTimer=null;el('music').textContent='🎵 Music OFF'}
+(()=>{
+'use strict';
+
+const S=8;
+const EM=['🍓','🍋','🍇','🍊','🍬','🫐'];
+const el=id=>document.getElementById(id);
+const boardEl=el('board');
+
+let b=[],lv=1,score=0,moves=26,target=450;
+let sel=-1,locked=false,finished=false;
+let unlocked=1,bombs=3,drag=null;
+let soundOn=true,musicOn=false,ctx=null;
+let musicTimer=null,note=0;
+let bonusGiven=new Set();
+
+try{
+unlocked=Math.max(1,Math.min(100,+localStorage.getItem('cb100level')||1));
+}catch(e){}
+
+const ix=(r,c)=>r*S+c;
+const ok=(r,c)=>r>=0&&r<S&&c>=0&&c<S;
+const wait=t=>new Promise(r=>setTimeout(r,t));
+const rnd=()=>Math.random()*6|0;
+
+const themes=[
+'🌈 Rainbow World',
+'✨ Golden World',
+'❄️ Ice World',
+'🔥 Fire World',
+'💎 Diamond World',
+'🌌 Galaxy World',
+'🌸 Magic World',
+'⚡ Neon World',
+'🍭 Candy Kingdom',
+'🏆 Royal World'
+];
+
+function audio(){
+if(!ctx){
+let A=window.AudioContext||window.webkitAudioContext;
+if(A)ctx=new A();
+}
+if(ctx?.state==='suspended')ctx.resume();
+return ctx;
+}
+
+function beep(f,d=.12,w='sine',v=.04,delay=0){
+if(!soundOn)return;
+let a=audio();
+if(!a)return;
+let o=a.createOscillator(),g=a.createGain();
+o.type=w;
+o.frequency.value=f;
+g.gain.setValueAtTime(v,a.currentTime+delay);
+g.gain.exponentialRampToValueAtTime(.001,a.currentTime+delay+d);
+o.connect(g);g.connect(a.destination);
+o.start(a.currentTime+delay);
+o.stop(a.currentTime+delay+d+.02);
+}
+
+function effect(k){
+if(k==='match')
+[523,659,784].forEach((f,i)=>beep(f,.11,'triangle',.04,i*.035));
+if(k==='swap')beep(420,.07);
+if(k==='bad')beep(170,.12);
+if(k==='bomb')
+[160,110,70,500].forEach((f,i)=>beep(f,.25,'sawtooth',.06,i*.07));
+if(k==='win')
+[523,659,784,1046].forEach((f,i)=>beep(f,.2,'triangle',.05,i*.1));
+}
+
+function startMusic(){
+audio();
+if(!ctx)return;
+musicOn=true;
+el('music').textContent='🎵 Music ON';
+clearInterval(musicTimer);
+let seq=[523,659,784,659,587,698,880,698];
+note=0;
+musicTimer=setInterval(()=>{
+beep(seq[note++%seq.length],.18,'sine',.014);
+},260);
+}
+
+function stopMusic(){
+musicOn=false;
+clearInterval(musicTimer);
+musicTimer=null;
+el('music').textContent='🎵 Music OFF';
+}
+
 function say(t){el('message').textContent=t}
-function stats(){el('lv').textContent=lv;el('sc').textContent=score;el('tg').textContent=target;el('mv').textContent=moves;el('progress').style.width=Math.min(100,score/target*100)+'%';el('levelLabel').textContent=`Level ${lv} / 100`;el('prev').disabled=lv===1;el('next').disabled=lv>=unlocked||lv===100}
-function create(){boardEl.replaceChildren();for(let i=0;i<64;i++){let cell=document.createElement('div');cell.className='cell';cell.dataset.i=i;let gem=document.createElement('div');gem.className='gem';let span=document.createElement('span');gem.append(span);cell.append(gem);boardEl.append(cell)}}
-function draw(){for(let i=0;i<64;i++){let cell=boardEl.children[i],item=b[i],gem=cell.firstChild;cell.classList.toggle('selected',sel===i);cell.classList.toggle('special',!!item?.special);cell.classList.toggle('empty',!item);gem.className='gem '+(item?'g'+item.type:'');gem.firstChild.textContent=item?(item.special==='rainbow'?'🌈':item.special==='stripe'?'⭐':EM[item.type]):'';}stats()}
-function matches(){let set=new Set(),runs=[];for(let r=0;r<S;r++){let c=0;while(c<S){let q=b[ix(r,c)];if(!q||q.special==='rainbow'){c++;continue}let e=c+1;while(e<S&&b[ix(r,e)]&&b[ix(r,e)].type===q.type&&b[ix(r,e)].special!=='rainbow')e++;if(e-c>=3){let a=[];for(let x=c;x<e;x++){set.add(ix(r,x));a.push(ix(r,x))}runs.push(a)}c=e}}for(let c=0;c<S;c++){let r=0;while(r<S){let q=b[ix(r,c)];if(!q||q.special==='rainbow'){r++;continue}let e=r+1;while(e<S&&b[ix(e,c)]&&b[ix(e,c)].type===q.type&&b[ix(e,c)].special!=='rainbow')e++;if(e-r>=3){let a=[];for(let y=r;y<e;y++){set.add(ix(y,c));a.push(ix(y,c))}runs.push(a)}r=e}}return{set,runs}}
-function hasMove(){for(let i=0;i<64;i++){let r=i/S|0,c=i%S;for(let[dr,dc]of[[0,1],[1,0]]){let rr=r+dr,cc=c+dc;if(!ok(rr,cc))continue;let j=ix(rr,cc);[b[i],b[j]]=[b[j],b[i]];let yes=matches().set.size>0;[b[i],b[j]]=[b[j],b[i]];if(yes)return true}}return false}
-function make(){b=Array(64).fill(null);for(let r=0;r<S;r++)for(let c=0;c<S;c++){let t;do{t=rnd()}while((c>1&&b[ix(r,c-1)]?.type===t&&b[ix(r,c-2)]?.type===t)||(r>1&&b[ix(r-1,c)]?.type===t&&b[ix(r-2,c)]?.type===t));b[ix(r,c)]={type:t,special:null}}if(!hasMove())make()}
-async function swap(a,j){if(locked||finished||a===j)return;let ar=a/S|0,ac=a%S,jr=j/S|0,jc=j%S;if(Math.abs(ar-jr)+Math.abs(ac-jc)!==1)return;locked=true;sel=-1;[b[a],b[j]]=[b[j],b[a]];draw();effect('swap');await wait(100);let rainbow=b[a]?.special==='rainbow'||b[j]?.special==='rainbow',m=matches();if(!m.set.size&&!rainbow){[b[a],b[j]]=[b[j],b[a]];draw();effect('bad');say('यह मैच नहीं बना। दूसरी कैंडी आज़माएँ!');locked=false;return}moves--;if(rainbow){let ri=b[a]?.special==='rainbow'?a:j,other=ri===a?j:a,t=b[other]?.type;for(let i=0;i<64;i++)if(i===other||b[i]?.type===t)b[i]=null;score+=100}await cascade(m);locked=false;endCheck()}
-async function cascade(m){let loops=0;while(m.set.size&&loops++<12){let clear=new Set(m.set);for(let i of [...clear])if(b[i]?.special==='stripe'){let r=i/S|0;for(let c=0;c<S;c++)clear.add(ix(r,c))}let sp=-1,kind=null;for(let run of m.runs){if(run.length>=5){sp=run[run.length>>1];kind='rainbow';break}if(run.length===4&&sp<0){sp=run[1];kind='stripe'}}for(let i of clear)if(i!==sp&&b[i]){score+=10;b[i]=null}if(sp>=0){b[sp]={type:b[sp]?.type??rnd(),special:kind};score+=kind==='rainbow'?60:30}effect('match');draw();await wait(95);for(let c=0;c<S;c++){let w=S-1;for(let r=S-1;r>=0;r--){let q=b[ix(r,c)];if(q){b[ix(w,c)]=q;if(w!==r)b[ix(r,c)]=null;w--}}for(let r=w;r>=0;r--)b[ix(r,c)]={type:rnd(),special:null}}draw();await wait(95);m=matches()}}
-function endCheck(){if(score>=target){finished=true;unlocked=Math.max(unlocked,Math.min(100,lv+1));try{localStorage.setItem('cb100level',unlocked)}catch(e){}effect('win');el('ico').textContent='🏆';el('title').textContent=lv===100?'100 Levels पूरे!':'Level Complete!';el('desc').textContent='आपका स्कोर '+score+' है। शानदार खेल!';el('continue').textContent=lv===100?'फिर से खेलें':'Next Level ➜';el('overlay').classList.add('show')}else if(moves<=0){finished=true;el('ico').textContent='💔';el('title').textContent='Moves खत्म!';el('desc').textContent='Target '+target+' था। आपका स्कोर '+score+' है।';el('continue').textContent='फिर कोशिश करें';el('overlay').classList.add('show')}else if(!hasMove()){shuffle();say('कोई चाल नहीं बची — बोर्ड Shuffle किया गया।')}}
-function start(n){lv=Math.max(1,Math.min(100,n));score=0;target=450+(lv-1)*180;moves=Math.max(18,26-Math.floor((lv-1)/12));sel=-1;locked=false;finished=false;el('overlay').classList.remove('show');make();draw();say('तीन या अधिक एक जैसी कैंडी मिलाएँ!')}
-function shuffle(){if(locked||finished)return;let tries=0;do{for(let i=0;i<64;i++)b[i]={type:rnd(),special:null};tries++}while((matches().set.size||!hasMove())&&tries<100);sel=-1;draw();say('बोर्ड Shuffle हो गया!')}
-function hint(){if(locked||finished)return;for(let i=0;i<64;i++){let r=i/S|0,c=i%S;for(let[dr,dc]of[[0,1],[1,0]]){let rr=r+dr,cc=c+dc;if(!ok(rr,cc))continue;let j=ix(rr,cc);[b[i],b[j]]=[b[j],b[i]];let yes=matches().set.size>0;[b[i],b[j]]=[b[j],b[i]];if(yes){sel=i;draw();setTimeout(()=>{sel=-1;draw()},700);say('इस कैंडी को पास वाली जगह बदलें!');return}}}shuffle()}
-function tap(i){if(locked||finished)return;if(sel<0){sel=i;draw();return}let a=sel;sel=-1;if(a===i){draw();return}let ar=a/S|0,ac=a%S,rr=i/S|0,cc=i%S;if(Math.abs(ar-rr)+Math.abs(ac-cc)===1)swap(a,i);else{sel=i;draw()}}
-function atPoint(x,y){let node=document.elementFromPoint(x,y)?.closest('.cell');return node&&boardEl.contains(node)?Number(node.dataset.i):-1}
-boardEl.addEventListener('pointerdown',e=>{let i=atPoint(e.clientX,e.clientY);if(i>=0){drag={i,x:e.clientX,y:e.clientY,p:e.pointerId};try{boardEl.setPointerCapture(e.pointerId)}catch(_){}}});
-boardEl.addEventListener('pointerup',e=>{if(!drag)return;let d=drag;drag=null;if(e.pointerId!==d.p)return;let j=atPoint(e.clientX,e.clientY);let dx=e.clientX-d.x,dy=e.clientY-d.y;if(Math.max(Math.abs(dx),Math.abs(dy))>18){let r=d.i/S|0,c=d.i%S;if(Math.abs(dx)>Math.abs(dy))c+=dx>0?1:-1;else r+=dy>0?1:-1;if(ok(r,c))swap(d.i,ix(r,c));else{sel=d.i;draw()}}else if(j>=0)tap(j);});
+
+function stats(){
+el('lv').textContent=lv;
+el('sc').textContent=score;
+el('tg').textContent=target;
+el('mv').textContent=moves;
+el('progress').style.width=Math.min(100,score/target*100)+'%';
+el('levelLabel').textContent=`Level ${lv} / 100`;
+el('prev').disabled=lv===1;
+el('next').disabled=lv>=unlocked||lv===100;
+el('megaBomb').textContent='💣 MEGA BOMB × '+bombs;
+el('megaBomb').disabled=bombs<=0||locked||finished;
+}
+
+function theme(){
+let hue=((lv-1)*47)%360;
+document.documentElement.style.setProperty('--hue',hue+'deg');
+let name=themes[Math.floor((lv-1)/10)%themes.length];
+el('themeName').textContent=name+' • Level '+lv;
+}
+
+function create(){
+boardEl.replaceChildren();
+for(let i=0;i<64;i++){
+let cell=document.createElement('div');
+cell.className='cell';
+cell.dataset.i=i;
+let gem=document.createElement('div');
+gem.className='gem';
+let span=document.createElement('span');
+gem.append(span);
+cell.append(gem);
+boardEl.append(cell);
+}
+}
+
+function draw(){
+for(let i=0;i<64;i++){
+let cell=boardEl.children[i];
+let item=b[i];
+let gem=cell.firstChild;
+cell.classList.toggle('selected',sel===i);
+cell.classList.toggle('special',!!item?.special);
+gem.className='gem '+(item?'g'+item.type:'');
+gem.firstChild.textContent=item?
+(item.special==='rainbow'?'🌈':
+item.special==='stripe'?'⭐':EM[item.type]):'';
+}
+stats();
+}
+
+function matches(){
+let set=new Set(),runs=[];
+
+for(let r=0;r<S;r++){
+let c=0;
+while(c<S){
+let q=b[ix(r,c)];
+if(!q||q.special==='rainbow'){c++;continue}
+let e=c+1;
+while(e<S&&b[ix(r,e)]&&b[ix(r,e)].type===q.type&&b[ix(r,e)].special!=='rainbow')e++;
+if(e-c>=3){
+let a=[];
+for(let x=c;x<e;x++){set.add(ix(r,x));a.push(ix(r,x))}
+runs.push(a);
+}
+c=e;
+}
+}
+
+for(let c=0;c<S;c++){
+let r=0;
+while(r<S){
+let q=b[ix(r,c)];
+if(!q||q.special==='rainbow'){r++;continue}
+let e=r+1;
+while(e<S&&b[ix(e,c)]&&b[ix(e,c)].type===q.type&&b[ix(e,c)].special!=='rainbow')e++;
+if(e-r>=3){
+let a=[];
+for(let y=r;y<e;y++){set.add(ix(y,c));a.push(ix(y,c))}
+runs.push(a);
+}
+r=e;
+}
+}
+return {set,runs};
+}
+
+function hasMove(){
+for(let i=0;i<64;i++){
+let r=i/S|0,c=i%S;
+for(let [dr,dc] of [[0,1],[1,0]]){
+let rr=r+dr,cc=c+dc;
+if(!ok(rr,cc))continue;
+let j=ix(rr,cc);
+[b[i],b[j]]=[b[j],b[i]];
+let yes=matches().set.size>0;
+[b[i],b[j]]=[b[j],b[i]];
+if(yes)return true;
+}
+}
+return false;
+}
+
+function make(){
+b=Array(64).fill(null);
+for(let r=0;r<S;r++){
+for(let c=0;c<S;c++){
+let t;
+do{
+t=rnd();
+}while(
+(c>1&&b[ix(r,c-1)]?.type===t&&b[ix(r,c-2)]?.type===t)||
+(r>1&&b[ix(r-1,c)]?.type===t&&b[ix(r-2,c)]?.type===t)
+);
+b[ix(r,c)]={type:t,special:null};
+}
+}
+if(!hasMove())make();
+}
+
+async function cascade(m){
+let loops=0;
+while(m.set.size&&loops++<12){
+let clear=new Set(m.set);
+
+for(let i of [...clear]){
+if(b[i]?.special==='stripe'){
+let r=i/S|0;
+for(let c=0;c<S;c++)clear.add(ix(r,c));
+}
+}
+
+let sp=-1,kind=null;
+for(let run of m.runs){
+if(run.length>=5){sp=run[run.length>>1];kind='rainbow';break}
+if(run.length===4&&sp<0){sp=run[1];kind='stripe'}
+}
+
+for(let i of clear){
+if(i!==sp&&b[i]){
+score+=10;b[i]=null;
+}
+}
+
+if(sp>=0){
+b[sp]={type:b[sp]?.type??rnd(),special:kind};
+score+=kind==='rainbow'?60:30;
+}
+
+effect('match');
+draw();
+await wait(150);
+
+for(let c=0;c<S;c++){
+let w=S-1;
+for(let r=S-1;r>=0;r--){
+let q=b[ix(r,c)];
+if(q){
+b[ix(w,c)]=q;
+if(w!==r)b[ix(r,c)]=null;
+w--;
+}
+}
+for(let r=w;r>=0;r--){
+b[ix(r,c)]={type:rnd(),special:null};
+}
+}
+draw();
+await wait(130);
+m=matches();
+}
+}
+
+async function swap(a,j){
+if(locked||finished||a===j)return;
+let ar=a/S|0,ac=a%S,jr=j/S|0,jc=j%S;
+if(Math.abs(ar-jr)+Math.abs(ac-jc)!==1)return;
+
+locked=true;sel=-1;
+[b[a],b[j]]=[b[j],b[a]];
+draw();effect('swap');
+await wait(100);
+
+let rainbow=b[a]?.special==='rainbow'||b[j]?.special==='rainbow';
+let m=matches();
+
+if(!m.set.size&&!rainbow){
+[b[a],b[j]]=[b[j],b[a]];
+draw();effect('bad');
+say('यह मैच नहीं बना। दूसरी कैंडी आज़माएँ!');
+locked=false;stats();return;
+}
+
+moves--;
+
+if(rainbow){
+let ri=b[a]?.special==='rainbow'?a:j;
+let other=ri===a?j:a;
+let t=b[other]?.type;
+for(let i=0;i<64;i++){
+if(i===other||b[i]?.type===t)b[i]=null;
+}
+score+=100;
+m=matches();
+}
+
+await cascade(m);
+locked=false;
+endCheck();
+}
+
+function fillBoard(){
+for(let c=0;c<S;c++){
+let w=S-1;
+for(let r=S-1;r>=0;r--){
+let q=b[ix(r,c)];
+if(q){
+b[ix(w,c)]=q;
+if(w!==r)b[ix(r,c)]=null;
+w--;
+}
+}
+for(let r=w;r>=0;r--){
+b[ix(r,c)]={type:rnd(),special:null};
+}
+}
+}
+
+async function useMegaBomb(){
+if(locked||finished||bombs<=0)return;
+
+locked=true;
+bombs--;
+sel=-1;
+stats();
+say('💥 MEGA BOMB BLAST!');
+effect('bomb');
+
+// Board के बिल्कुल बीच की 3x3 कैंडी
+for(let r=2;r<=4;r++){
+for(let c=2;c<=4;c++){
+let i=ix(r,c);
+boardEl.children[i].classList.add('blast');
+}
+}
+
+await wait(400);
+
+for(let r=2;r<=4;r++){
+for(let c=2;c<=4;c++){
+let i=ix(r,c);
+if(b[i]){
+score+=20;
+b[i]=null;
+}
+}
+}
+
+fillBoard();
+draw();
+await wait(150);
+
+let m=matches();
+await cascade(m);
+
+locked=false;
+endCheck();
+stats();
+}
+
+function endCheck(){
+if(score>=target){
+finished=true;
+unlocked=Math.max(unlocked,Math.min(100,lv+1));
+try{localStorage.setItem('cb100level',unlocked)}catch(e){}
+
+if(lv%5===0&&!bonusGiven.has(lv)){
+bombs++;
+bonusGiven.add(lv);
+}
+
+effect('win');
+el('ico').textContent='🏆';
+el('title').textContent=lv===100?'100 Levels पूरे!':'Level Complete!';
+el('desc').textContent='आपका स्कोर '+score+' है। शानदार खेल!';
+el('continue').textContent=lv===100?'फिर से खेलें':'Next Level ➜';
+el('overlay').classList.add('show');
+
+}else if(moves<=0){
+finished=true;
+el('ico').textContent='💔';
+el('title').textContent='Moves खत्म!';
+el('desc').textContent='Target '+target+' था। आपका स्कोर '+score+' है।';
+el('continue').textContent='फिर कोशिश करें';
+el('overlay').classList.add('show');
+
+}else if(!hasMove()){
+shuffle();
+say('कोई चाल नहीं बची — बोर्ड Shuffle किया गया।');
+}
+stats();
+}
+
+function start(n){
+lv=Math.max(1,Math.min(100,n));
+score=0;
+target=450+(lv-1)*180;
+moves=Math.max(18,26-Math.floor((lv-1)/12));
+sel=-1;locked=false;finished=false;
+el('overlay').classList.remove('show');
+theme();
+make();
+draw();
+say('तीन या अधिक एक जैसी कैंडी मिलाएँ!');
+}
+
+function shuffle(){
+if(locked||finished)return;
+let tries=0;
+do{
+for(let i=0;i<64;i++)b[i]={type:rnd(),special:null};
+tries++;
+}while((matches().set.size||!hasMove())&&tries<100);
+sel=-1;draw();
+say('बोर्ड Shuffle हो गया!');
+}
+
+function hint(){
+if(locked||finished)return;
+for(let i=0;i<64;i++){
+let r=i/S|0,c=i%S;
+for(let [dr,dc] of [[0,1],[1,0]]){
+let rr=r+dr,cc=c+dc;
+if(!ok(rr,cc))continue;
+let j=ix(rr,cc);
+[b[i],b[j]]=[b[j],b[i]];
+let yes=matches().set.size>0;
+[b[i],b[j]]=[b[j],b[i]];
+if(yes){
+sel=i;draw();
+setTimeout(()=>{sel=-1;draw()},700);
+say('इस कैंडी को पास वाली जगह बदलें!');
+return;
+}
+}
+}
+shuffle();
+}
+
+function tap(i){
+if(locked||finished)return;
+if(sel<0){sel=i;draw();return}
+let a=sel;sel=-1;
+if(a===i){draw();return}
+let ar=a/S|0,ac=a%S,rr=i/S|0,cc=i%S;
+if(Math.abs(ar-rr)+Math.abs(ac-cc)===1)swap(a,i);
+else{sel=i;draw()}
+}
+
+function atPoint(x,y){
+let node=document.elementFromPoint(x,y)?.closest('.cell');
+return node&&boardEl.contains(node)?Number(node.dataset.i):-1;
+}
+
+boardEl.addEventListener('pointerdown',e=>{
+let i=atPoint(e.clientX,e.clientY);
+if(i>=0){
+drag={i,x:e.clientX,y:e.clientY,p:e.pointerId};
+try{boardEl.setPointerCapture(e.pointerId)}catch(_){}
+}
+});
+
+boardEl.addEventListener('pointerup',e=>{
+if(!drag)return;
+let d=drag;drag=null;
+if(e.pointerId!==d.p)return;
+let j=atPoint(e.clientX,e.clientY);
+let dx=e.clientX-d.x,dy=e.clientY-d.y;
+
+if(Math.max(Math.abs(dx),Math.abs(dy))>18){
+let r=d.i/S|0,c=d.i%S;
+if(Math.abs(dx)>Math.abs(dy))c+=dx>0?1:-1;
+else r+=dy>0?1:-1;
+if(ok(r,c))swap(d.i,ix(r,c));
+else{sel=d.i;draw()}
+}else if(j>=0)tap(j);
+});
+
 boardEl.addEventListener('pointercancel',()=>drag=null);
-el('music').onclick=()=>{audio();musicOn?stopMusic():startMusic()};el('sound').onclick=()=>{soundOn=!soundOn;el('sound').textContent=soundOn?'🔊 Sound ON':'🔇 Sound OFF';if(soundOn)beep(660)};
-el('shuffle').onclick=shuffle;el('hint').onclick=hint;el('restart').onclick=()=>start(lv);el('prev').onclick=()=>lv>1&&start(lv-1);el('next').onclick=()=>lv<unlocked&&start(lv+1);el('continue').onclick=()=>score>=target&&lv<100?start(lv+1):start(lv);el('again').onclick=()=>start(lv);
-create();start(1);
+
+el('music').onclick=()=>{
+audio();
+musicOn?stopMusic():startMusic();
+};
+
+el('sound').onclick=()=>{
+soundOn=!soundOn;
+el('sound').textContent=soundOn?'🔊 Sound ON':'🔇 Sound OFF';
+if(soundOn)beep(660);
+};
+
+el('megaBomb').onclick=useMegaBomb;
+el('shuffle').onclick=shuffle;
+el('hint').onclick=hint;
+el('restart').onclick=()=>start(lv);
+el('prev').onclick=()=>lv>1&&start(lv-1);
+el('next').onclick=()=>lv<unlocked&&start(lv+1);
+
+el('continue').onclick=()=>{
+if(score>=target&&lv<100)start(lv+1);
+else start(lv);
+};
+
+el('again').onclick=()=>start(lv);
+
+create();
+start(1);
+
 })();
 </script>
-</body></html>
+</body>
+</html>
